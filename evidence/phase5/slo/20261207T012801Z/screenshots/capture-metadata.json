@@ -1,0 +1,18 @@
+{
+  "captured_at_utc": "2026-12-07T01:28:22.638Z",
+  "dashboard_uid": "releaseshield-phase5",
+  "dashboard_title": "ReleaseShield - Application SLO Dashboard",
+  "panel_titles": [
+    "Checkout requests / second",
+    "Checkout HTTP 5xx error rate (%)",
+    "Checkout P95 latency (ms)",
+    "Total checkout requests",
+    "Checkout availability SLI (target 99%)",
+    "Checkout within 250ms SLI (target 95%)"
+  ],
+  "prometheus_healthy_canary_targets": 4,
+  "screenshots": {
+    "grafana-dashboard.png": "7621f16a520e107e7de74803a4c1c54b66094416a50074cfe6862678e83256e1",
+    "prometheus-targets.png": "9750311dce272ec4fe6280d74842800d9a10560451511c5f70ceac56e4c6add0"
+  }
+}

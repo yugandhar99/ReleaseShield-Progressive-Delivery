@@ -6,7 +6,7 @@
 | 2 — Kubernetes | Kind cluster, deployment, service, probes, rollout visibility | Real kubectl outputs and endpoint smoke | Verified locally with Kind and automated HTTP smoke tests; not yet in CI |
 | 3 — Supply chain | Trivy scan, SBOM, artifact attestation, policy gates | CI artifacts and scan reports | Verified: Trivy scanning, CycloneDX SBOM, CI security gate and artifacts |
 | 4 — Canary | Argo Rollouts, traffic shifting, promotion | Recorded successful canary | Locally verified: manual 25%, 50%, 100% canary promotion; automated rollback pending |
-| 5 — Observability | Prometheus/Grafana, SLO, trace correlation | Real dashboard screenshots | Planned |
+| 5 — Observability | Prometheus/Grafana, SLO, trace correlation | Real dashboard screenshots | In progress: Prometheus/Grafana and screenshot evidence verified locally; formal SLO and trace correlation pending |
 | 6 — Recovery | Faulty v2, automated rollback, failure injection | Before/after SLO, event and rollback evidence | Planned |
 | 7 — Optional cloud | Terraform AWS/EKS with cost guardrails | Real deployment evidence and teardown | Planned |
 

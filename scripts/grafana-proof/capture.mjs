@@ -146,7 +146,7 @@ try {
     "Checkout requests / second", { exact: true }
   ).first().waitFor({ timeout: 30000 });
 
-  
+
   console.log("=== WAIT FOR REAL PANEL VALUES ===");
 
   await page.waitForFunction(() => {

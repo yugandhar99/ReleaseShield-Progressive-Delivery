@@ -1,0 +1,23 @@
+{
+  "captured_at_utc": "2026-12-07T01:28:00.891035+00:00",
+  "window": "5m",
+  "environment": "local Kind demonstration",
+  "measurements": {
+    "checkout_rate_per_second": 0.14035087719298245,
+    "successful_rate_per_second": 0.14035087719298245,
+    "within_250ms_rate_per_second": 0.13684210526315788,
+    "latency_observation_rate_per_second": 0.14035087719298245
+  },
+  "availability_percent": 100.0,
+  "latency_within_250ms_percent": 97.5,
+  "availability_target_percent": 99,
+  "latency_target_percent": 95,
+  "availability_pass": true,
+  "latency_pass": true,
+  "queries": {
+    "checkout_rate_per_second": "sum(rate(releaseshield_http_requests_total{namespace=\"releaseshield\",method=\"POST\",route=\"/api/v1/checkout\"}[5m]))",
+    "successful_rate_per_second": "sum(rate(releaseshield_http_requests_total{namespace=\"releaseshield\",method=\"POST\",route=\"/api/v1/checkout\",status=~\"2..\"}[5m]))",
+    "within_250ms_rate_per_second": "sum(rate(releaseshield_http_request_duration_seconds_bucket{namespace=\"releaseshield\",method=\"POST\",route=\"/api/v1/checkout\",le=\"0.25\"}[5m]))",
+    "latency_observation_rate_per_second": "sum(rate(releaseshield_http_request_duration_seconds_count{namespace=\"releaseshield\",method=\"POST\",route=\"/api/v1/checkout\"}[5m]))"
+  }
+}

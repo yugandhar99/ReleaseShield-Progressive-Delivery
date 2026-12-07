@@ -1,0 +1,60 @@
+LAST SEEN   TYPE      REASON                   OBJECT                                             MESSAGE
+3m40s       Normal    Scheduled                pod/releaseshield-recovery-7f7cc4f574-9gj4v        Successfully assigned releaseshield-recovery-lab/releaseshield-recovery-7f7cc4f574-9gj4v to releaseshield-lab-control-plane
+3m40s       Normal    RolloutCompleted         rollout/releaseshield-recovery                     Rollout completed update to revision 1 (7f7cc4f574): Initial deploy
+3m40s       Normal    ScalingReplicaSet        rollout/releaseshield-recovery                     Scaled up ReplicaSet releaseshield-recovery-7f7cc4f574 (revision 1) from 0 to 4
+3m40s       Normal    RolloutNotCompleted      rollout/releaseshield-recovery                     Rollout not completed, started update to revision 1 (7f7cc4f574)
+3m40s       Normal    NewReplicaSetCreated     rollout/releaseshield-recovery                     Created ReplicaSet releaseshield-recovery-7f7cc4f574 (revision 1)
+3m40s       Normal    RolloutUpdated           rollout/releaseshield-recovery                     Rollout updated to revision 1
+3m40s       Normal    RolloutAddedToInformer   rollout/releaseshield-recovery                     Rollout resource added to informer: releaseshield-recovery-lab/releaseshield-recovery
+3m40s       Normal    SuccessfulCreate         replicaset/releaseshield-recovery-7f7cc4f574       Created pod: releaseshield-recovery-7f7cc4f574-tzxx4
+3m40s       Normal    SuccessfulCreate         replicaset/releaseshield-recovery-7f7cc4f574       Created pod: releaseshield-recovery-7f7cc4f574-9gj4v
+3m40s       Normal    SuccessfulCreate         replicaset/releaseshield-recovery-7f7cc4f574       Created pod: releaseshield-recovery-7f7cc4f574-fcrhb
+3m40s       Normal    SuccessfulCreate         replicaset/releaseshield-recovery-7f7cc4f574       Created pod: releaseshield-recovery-7f7cc4f574-pjsc8
+3m40s       Normal    Scheduled                pod/releaseshield-recovery-7f7cc4f574-tzxx4        Successfully assigned releaseshield-recovery-lab/releaseshield-recovery-7f7cc4f574-tzxx4 to releaseshield-lab-control-plane
+3m40s       Normal    Scheduled                pod/releaseshield-recovery-7f7cc4f574-pjsc8        Successfully assigned releaseshield-recovery-lab/releaseshield-recovery-7f7cc4f574-pjsc8 to releaseshield-lab-control-plane
+3m40s       Normal    Scheduled                pod/releaseshield-recovery-7f7cc4f574-fcrhb        Successfully assigned releaseshield-recovery-lab/releaseshield-recovery-7f7cc4f574-fcrhb to releaseshield-lab-control-plane
+3m39s       Normal    Pulled                   pod/releaseshield-recovery-7f7cc4f574-9gj4v        Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+3m39s       Normal    Pulled                   pod/releaseshield-recovery-7f7cc4f574-tzxx4        Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+3m39s       Normal    Created                  pod/releaseshield-recovery-7f7cc4f574-9gj4v        Container created
+3m39s       Normal    Started                  pod/releaseshield-recovery-7f7cc4f574-9gj4v        Container started
+3m39s       Warning   Unhealthy                pod/releaseshield-recovery-7f7cc4f574-9gj4v        Readiness probe failed: Get "http://10.244.0.29:8000/health/ready": dial tcp 10.244.0.29:8000: connect: connection refused
+3m39s       Warning   Unhealthy                pod/releaseshield-recovery-7f7cc4f574-tzxx4        Readiness probe failed: Get "http://10.244.0.30:8000/health/ready": dial tcp 10.244.0.30:8000: connect: connection refused
+3m39s       Normal    Started                  pod/releaseshield-recovery-7f7cc4f574-tzxx4        Container started
+3m39s       Normal    Pulled                   pod/releaseshield-recovery-7f7cc4f574-fcrhb        Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+3m39s       Normal    Created                  pod/releaseshield-recovery-7f7cc4f574-fcrhb        Container created
+3m39s       Normal    Started                  pod/releaseshield-recovery-7f7cc4f574-fcrhb        Container started
+3m39s       Warning   Unhealthy                pod/releaseshield-recovery-7f7cc4f574-fcrhb        Readiness probe failed: Get "http://10.244.0.28:8000/health/ready": dial tcp 10.244.0.28:8000: connect: connection refused
+3m39s       Normal    Created                  pod/releaseshield-recovery-7f7cc4f574-tzxx4        Container created
+3m39s       Normal    Pulled                   pod/releaseshield-recovery-7f7cc4f574-pjsc8        Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+3m39s       Normal    Created                  pod/releaseshield-recovery-7f7cc4f574-pjsc8        Container created
+3m39s       Normal    Started                  pod/releaseshield-recovery-7f7cc4f574-pjsc8        Container started
+3m39s       Warning   Unhealthy                pod/releaseshield-recovery-7f7cc4f574-pjsc8        Readiness probe failed: Get "http://10.244.0.27:8000/health/ready": dial tcp 10.244.0.27:8000: connect: connection refused
+67s         Normal    NewReplicaSetCreated     rollout/releaseshield-recovery                     Created ReplicaSet releaseshield-recovery-6cfbd944c (revision 2)
+67s         Normal    Scheduled                pod/releaseshield-recovery-6cfbd944c-l2vpm         Successfully assigned releaseshield-recovery-lab/releaseshield-recovery-6cfbd944c-l2vpm to releaseshield-lab-control-plane
+67s         Normal    ScalingReplicaSet        rollout/releaseshield-recovery                     Scaled up ReplicaSet releaseshield-recovery-6cfbd944c (revision 2) from 0 to 1
+67s         Normal    RolloutNotCompleted      rollout/releaseshield-recovery                     Rollout not completed, started update to revision 2 (6cfbd944c)
+67s         Normal    Scheduled                pod/phase6-traffic-020705                          Successfully assigned releaseshield-recovery-lab/phase6-traffic-020705 to releaseshield-lab-control-plane
+67s         Normal    RolloutUpdated           rollout/releaseshield-recovery                     Rollout updated to revision 2
+67s         Normal    Pulled                   pod/phase6-traffic-020705                          Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+67s         Normal    Created                  pod/phase6-traffic-020705                          Container created
+67s         Normal    SuccessfulCreate         replicaset/releaseshield-recovery-6cfbd944c        Created pod: releaseshield-recovery-6cfbd944c-l2vpm
+67s         Normal    Started                  pod/phase6-traffic-020705                          Container started
+66s         Normal    Pulled                   pod/releaseshield-recovery-6cfbd944c-l2vpm         Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+66s         Normal    Created                  pod/releaseshield-recovery-6cfbd944c-l2vpm         Container created
+66s         Normal    Started                  pod/releaseshield-recovery-6cfbd944c-l2vpm         Container started
+65s         Warning   Unhealthy                pod/releaseshield-recovery-6cfbd944c-l2vpm         Readiness probe failed: Get "http://10.244.0.32:8000/health/ready": dial tcp 10.244.0.32:8000: connect: connection refused
+60s         Normal    RolloutPaused            rollout/releaseshield-recovery                     Rollout is paused (CanaryPauseStep)
+60s         Normal    ScalingReplicaSet        rollout/releaseshield-recovery                     Scaled down ReplicaSet releaseshield-recovery-7f7cc4f574 (revision 1) from 4 to 3
+60s         Normal    RolloutStepCompleted     rollout/releaseshield-recovery                     Rollout step 1/5 completed (setWeight: 25)
+60s         Normal    SuccessfulDelete         replicaset/releaseshield-recovery-7f7cc4f574       Deleted pod: releaseshield-recovery-7f7cc4f574-9gj4v
+60s         Normal    Killing                  pod/releaseshield-recovery-7f7cc4f574-9gj4v        Stopping container api
+0s          Normal    Pulled                   pod/releaseshield-recovery-7f7cc4f574-77lp7        Container image "releaseshield:correlation-v1" already present on machine and can be accessed by the pod
+0s          Normal    Scheduled                pod/releaseshield-recovery-7f7cc4f574-77lp7        Successfully assigned releaseshield-recovery-lab/releaseshield-recovery-7f7cc4f574-77lp7 to releaseshield-lab-control-plane
+0s          Warning   AnalysisRunFailed        analysisrun/releaseshield-recovery-6cfbd944c-2-2   Analysis Completed. Result: Failed
+0s          Warning   MetricFailed             analysisrun/releaseshield-recovery-6cfbd944c-2-2   Metric 'checkout-success-rate' Completed. Result: Failed
+0s          Normal    SuccessfulCreate         replicaset/releaseshield-recovery-7f7cc4f574       Created pod: releaseshield-recovery-7f7cc4f574-77lp7
+0s          Normal    RolloutStepCompleted     rollout/releaseshield-recovery                     Rollout step 2/5 completed (pause: 60s)
+0s          Normal    RolloutResumed           rollout/releaseshield-recovery                     Rollout is resumed
+0s          Warning   AnalysisRunFailed        rollout/releaseshield-recovery                     Step Analysis Run 'releaseshield-recovery-6cfbd944c-2-2' Status New: 'Failed' Previous: ''
+0s          Warning   RolloutAborted           rollout/releaseshield-recovery                     Rollout aborted update to revision 2: Step-based analysis phase error/failed: Metric "checkout-success-rate" assessed Failed due to failed (1) > failureLimit (0)
+0s          Normal    ScalingReplicaSet        rollout/releaseshield-recovery                     Scaled up ReplicaSet releaseshield-recovery-7f7cc4f574 (revision 1) from 3 to 4

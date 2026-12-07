@@ -22,9 +22,9 @@ jobs:
         python-version: ['3.12', '3.14']
     steps:
       - name: Checkout source
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Configure Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
@@ -36,14 +36,76 @@ jobs:
         run: python -m pytest -q
       - name: Compile Python source
         run: python -m compileall -q app tests
+      - name: Real HTTP smoke test (dynamic port)
+        run: python scripts/http_smoke.py
 
   docker-build:
     name: Docker build smoke check
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Build non-root container
         run: docker build -t releaseshield:ci .
       - name: Validate container imports
         run: docker run --rm releaseshield:ci python -c "from app.main import app; assert app.title.startswith('ReleaseShield'); print('Container app import OK')"
+
+  security:
+    name: Container security and SBOM
+    needs: docker-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Build image for scanning
+        run: |
+          mkdir -p security-reports
+          docker build --pull -t releaseshield:security .
+
+      - name: Scan container vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: 'v0.77.0'
+          scan-type: image
+          image-ref: releaseshield:security
+          scanners: vuln
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          format: json
+          output: security-reports/vulnerabilities.json
+          exit-code: '0'
+
+      - name: Generate CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: releaseshield:security
+          format: cyclonedx
+          output: security-reports/sbom.cdx.json
+          skip-setup-trivy: 'true'
+
+      - name: Validate SBOM
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("security-reports/sbom.cdx.json") as f:
+              sbom = json.load(f)
+          assert sbom.get("bomFormat") == "CycloneDX"
+          assert sbom.get("components")
+          print("SBOM components:", len(sbom["components"]))
+          PY
+
+      - name: Upload security reports
+        uses: actions/upload-artifact@v6
+        with:
+          name: releaseshield-security-reports
+          path: security-reports/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Enforce security policy
+        run: |
+          python3 scripts/check_trivy_report.py \
+            security-reports/vulnerabilities.json

@@ -1,4 +1,4 @@
-<div align="center"> 
+<div align="center">
   <img src="docs/assets/releaseshield-banner.png" alt="ReleaseShield — Secure Progressive Delivery and Recovery Lab" width="100%" />
 
   <p><strong>Build safely. Measure everything. Stop bad releases before they spread.</strong></p>

@@ -8,6 +8,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /srv/release-shield
 
+# Apply available Debian security updates to affected packages.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade \
+       libssl3t64 openssl openssl-provider-legacy libzstd1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt \
     && groupadd --system appuser \

@@ -1,0 +1,100 @@
+2026-12-07T01:54:36.875659173Z INFO:     Started server process [1]
+2026-12-07T01:54:36.875704210Z INFO:     Waiting for application startup.
+2026-12-07T01:54:36.877360017Z INFO:     Application startup complete.
+2026-12-07T01:54:36.877604941Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-07T01:54:38.553367211Z {"event": "http_request", "request_id": "744c96238a674e2aa90745fdad684f91", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 2.59, "release": "1.1.1"}
+2026-12-07T01:54:38.553398711Z INFO:     10.244.0.21:53734 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:54:39.758797416Z {"event": "http_request", "request_id": "d7b96be3515b43f1a0161ab3d1b15635", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.14, "release": "1.1.1"}
+2026-12-07T01:54:39.758834369Z INFO:     10.244.0.1:56486 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:54:44.209512156Z {"event": "http_request", "request_id": "38ab3eb4cfc14400a461626f0e474ab5", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 1.05, "release": "1.1.1"}
+2026-12-07T01:54:44.209569877Z INFO:     10.244.0.1:56498 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:54:44.758313674Z {"event": "http_request", "request_id": "773d3fcbbac9491b9362564c7e29596b", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.74, "release": "1.1.1"}
+2026-12-07T01:54:44.758342705Z INFO:     10.244.0.1:56504 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:54:49.759142130Z {"event": "http_request", "request_id": "318bd302df7945d8bb3da9df9c5b670b", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.67, "release": "1.1.1"}
+2026-12-07T01:54:49.759177676Z INFO:     10.244.0.1:36794 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:54:53.535118417Z {"event": "http_request", "request_id": "287a8251cadd40c58e09694de0a018b4", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.69, "release": "1.1.1"}
+2026-12-07T01:54:53.535147619Z INFO:     10.244.0.21:57740 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:54:54.208600667Z {"event": "http_request", "request_id": "f96278f5b92547108832671f307ec877", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.76, "release": "1.1.1"}
+2026-12-07T01:54:54.208632041Z INFO:     10.244.0.1:36810 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:54:54.759979027Z {"event": "http_request", "request_id": "2d1d547a716645cd8ce39bd4d2a86e5a", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.91, "release": "1.1.1"}
+2026-12-07T01:54:54.760015494Z INFO:     10.244.0.1:36826 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:54:59.759970129Z {"event": "http_request", "request_id": "57e036d26a124504a63fd17e275a5e5c", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.83, "release": "1.1.1"}
+2026-12-07T01:54:59.760983763Z INFO:     10.244.0.1:51638 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:04.208685736Z {"event": "http_request", "request_id": "e23d169ea5b24eb4b824711b84d440ab", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.95, "release": "1.1.1"}
+2026-12-07T01:55:04.208714541Z INFO:     10.244.0.1:51640 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:55:04.758124688Z {"event": "http_request", "request_id": "91f9bf309f9641199589022e843a5c1b", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.66, "release": "1.1.1"}
+2026-12-07T01:55:04.758161976Z INFO:     10.244.0.1:51654 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:08.535164730Z {"event": "http_request", "request_id": "097e4e77a4334260abd44669beec96d1", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.7, "release": "1.1.1"}
+2026-12-07T01:55:08.535200349Z INFO:     10.244.0.21:46652 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:55:09.758638464Z {"event": "http_request", "request_id": "22f6433acce740bdbe5021e9049dfdfd", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.69, "release": "1.1.1"}
+2026-12-07T01:55:09.758663539Z INFO:     10.244.0.1:54088 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:14.207798211Z {"event": "http_request", "request_id": "98cb01a3c9fc44cdaad26304a4da1d90", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.67, "release": "1.1.1"}
+2026-12-07T01:55:14.207830455Z INFO:     10.244.0.1:54100 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:55:14.759487470Z {"event": "http_request", "request_id": "9fdc238d50e0464caad4b6105188b202", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.22, "release": "1.1.1"}
+2026-12-07T01:55:14.759524454Z INFO:     10.244.0.1:54116 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:19.757919444Z {"event": "http_request", "request_id": "c61a70c981b04d3ab7b933d81b6f8493", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.61, "release": "1.1.1"}
+2026-12-07T01:55:19.757950426Z INFO:     10.244.0.1:47138 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:23.535073033Z {"event": "http_request", "request_id": "55be58f8376c421f8bc392438936c7ae", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.31, "release": "1.1.1"}
+2026-12-07T01:55:23.535100353Z INFO:     10.244.0.21:55806 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:55:24.208066940Z {"event": "http_request", "request_id": "0f30dd0cccee44328ad87df02a0c1e79", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.74, "release": "1.1.1"}
+2026-12-07T01:55:24.208091898Z INFO:     10.244.0.1:47148 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:55:24.758608429Z {"event": "http_request", "request_id": "c4897a07ef0f4d349678d7b66ec2cf9e", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.73, "release": "1.1.1"}
+2026-12-07T01:55:24.758649213Z INFO:     10.244.0.1:47160 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:29.758901033Z {"event": "http_request", "request_id": "60301bad6176475d88a246584ccc1074", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.91, "release": "1.1.1"}
+2026-12-07T01:55:29.758962747Z INFO:     10.244.0.1:57034 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:34.208195622Z {"event": "http_request", "request_id": "51e8d350c9fe43849f1705eb47b136b8", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.8, "release": "1.1.1"}
+2026-12-07T01:55:34.208224652Z INFO:     10.244.0.1:57044 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:55:34.758427343Z {"event": "http_request", "request_id": "beca2f7dc4c14e9581bc77f02db43ba3", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.83, "release": "1.1.1"}
+2026-12-07T01:55:34.758525091Z INFO:     10.244.0.1:57058 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:38.535574144Z {"event": "http_request", "request_id": "b49fc05479a142c78131e8cce3d374c7", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.34, "release": "1.1.1"}
+2026-12-07T01:55:38.535603549Z INFO:     10.244.0.21:53176 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:55:39.758379043Z {"event": "http_request", "request_id": "517da434629945c895cce5f7ecf21b83", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.76, "release": "1.1.1"}
+2026-12-07T01:55:39.758417058Z INFO:     10.244.0.1:40292 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:44.208705285Z {"event": "http_request", "request_id": "e883fe2d21d648b9895b5e74cffc2ed5", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.68, "release": "1.1.1"}
+2026-12-07T01:55:44.208733795Z INFO:     10.244.0.1:40296 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:55:44.758153807Z {"event": "http_request", "request_id": "c1c20e7e8741473087f511e3068537b4", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.6, "release": "1.1.1"}
+2026-12-07T01:55:44.758186977Z INFO:     10.244.0.1:40304 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:49.759249265Z {"event": "http_request", "request_id": "d6db8444ad6a4b68ab74d3c27941ad05", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.27, "release": "1.1.1"}
+2026-12-07T01:55:49.759297230Z INFO:     10.244.0.1:59898 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:53.534838595Z {"event": "http_request", "request_id": "06b407eb8a7b41a0af5bb8f106ddaf2c", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.37, "release": "1.1.1"}
+2026-12-07T01:55:53.534869691Z INFO:     10.244.0.21:57754 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:55:54.207814313Z {"event": "http_request", "request_id": "05590ae849fb449b88f2bdc5136a07fe", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.56, "release": "1.1.1"}
+2026-12-07T01:55:54.207870767Z INFO:     10.244.0.1:59910 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:55:54.758715266Z {"event": "http_request", "request_id": "d560b2387ff94c508b2c873b2931d86a", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.83, "release": "1.1.1"}
+2026-12-07T01:55:54.758749710Z INFO:     10.244.0.1:59912 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:55:59.758418269Z {"event": "http_request", "request_id": "04fd0a2137d246089625cd9a051c7d6d", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.76, "release": "1.1.1"}
+2026-12-07T01:55:59.758448492Z INFO:     10.244.0.1:37424 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:04.208485170Z {"event": "http_request", "request_id": "6943aa33484d4858bc77a1f7f04474af", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.72, "release": "1.1.1"}
+2026-12-07T01:56:04.208508806Z INFO:     10.244.0.1:37434 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:56:04.758704207Z {"event": "http_request", "request_id": "6e5b4bc1811e448092a92cf710ad73d0", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.93, "release": "1.1.1"}
+2026-12-07T01:56:04.759004388Z INFO:     10.244.0.1:37448 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:08.534527835Z {"event": "http_request", "request_id": "c80453ebcf214ccb972c44519d8de48f", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.19, "release": "1.1.1"}
+2026-12-07T01:56:08.534558446Z INFO:     10.244.0.21:35204 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:56:09.758335536Z {"event": "http_request", "request_id": "fb820e0535564e45996466e79f47d3c8", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.62, "release": "1.1.1"}
+2026-12-07T01:56:09.758368122Z INFO:     10.244.0.1:55602 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:14.207772228Z {"event": "http_request", "request_id": "f26337af1336498981ef091838d4e8b5", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.67, "release": "1.1.1"}
+2026-12-07T01:56:14.207802926Z INFO:     10.244.0.1:55618 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:56:14.758247737Z {"event": "http_request", "request_id": "af0fdcb58939455caddd625bc88c5536", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.68, "release": "1.1.1"}
+2026-12-07T01:56:14.758274730Z INFO:     10.244.0.1:55626 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:19.759637938Z {"event": "http_request", "request_id": "b7413ea7520840fdb8d39a994c78b2cf", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.14, "release": "1.1.1"}
+2026-12-07T01:56:19.759687132Z INFO:     10.244.0.1:46220 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:23.536225624Z {"event": "http_request", "request_id": "3d9b0fb09e094c198d1ce4089e5b8bf2", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.71, "release": "1.1.1"}
+2026-12-07T01:56:23.536269709Z INFO:     10.244.0.21:52946 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:56:24.209354820Z {"event": "http_request", "request_id": "a32faee8c23d4d82a01005da3e0d6825", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 1.09, "release": "1.1.1"}
+2026-12-07T01:56:24.209411367Z INFO:     10.244.0.1:46232 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:56:24.758326079Z {"event": "http_request", "request_id": "19f0d26d3a4b44e1a51e4eed1d3fbf85", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.79, "release": "1.1.1"}
+2026-12-07T01:56:24.758360098Z INFO:     10.244.0.1:46236 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:29.758432153Z {"event": "http_request", "request_id": "193b96261d824826a1c78ddce02abb5d", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.89, "release": "1.1.1"}
+2026-12-07T01:56:29.758466091Z INFO:     10.244.0.1:32980 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:34.208253566Z {"event": "http_request", "request_id": "1819f5bef4eb43729a13b215cdd6092f", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 0.68, "release": "1.1.1"}
+2026-12-07T01:56:34.208282808Z INFO:     10.244.0.1:32992 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:56:34.758396050Z {"event": "http_request", "request_id": "965ac8b2172847d49a585b7ac3fda5da", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 0.68, "release": "1.1.1"}
+2026-12-07T01:56:34.758424656Z INFO:     10.244.0.1:33004 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:38.536344148Z {"event": "http_request", "request_id": "a44790c5ce9f40508b3c9a1395289af9", "method": "GET", "route": "/metrics", "status": 200, "duration_ms": 1.78, "release": "1.1.1"}
+2026-12-07T01:56:38.536375781Z INFO:     10.244.0.21:58820 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-07T01:56:39.758511016Z {"event": "http_request", "request_id": "976e6e04698f44c8b6b041cf9344d083", "method": "GET", "route": "/health/ready", "status": 200, "duration_ms": 1.04, "release": "1.1.1"}
+2026-12-07T01:56:39.758537735Z INFO:     10.244.0.1:59448 - "GET /health/ready HTTP/1.1" 200 OK
+2026-12-07T01:56:44.213627830Z {"event": "http_request", "request_id": "895b2d86162a49a787572979bcc88d06", "method": "GET", "route": "/health/live", "status": 200, "duration_ms": 6.01, "release": "1.1.1"}
+2026-12-07T01:56:44.213656740Z INFO:     10.244.0.1:59462 - "GET /health/live HTTP/1.1" 200 OK
+2026-12-07T01:56:44.433256464Z {"event": "http_request", "request_id": "c7d01e2c9eaa45d7a7bec9fb472a4359", "method": "POST", "route": "/api/v1/checkout", "status": 200, "duration_ms": 1.62, "release": "1.1.1"}
+2026-12-07T01:56:44.433290049Z INFO:     127.0.0.1:44652 - "POST /api/v1/checkout HTTP/1.1" 200 OK

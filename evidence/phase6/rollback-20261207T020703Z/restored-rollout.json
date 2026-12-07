@@ -1,0 +1,177 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Rollout",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Rollout\",\"metadata\":{\"annotations\":{},\"name\":\"releaseshield-recovery\",\"namespace\":\"releaseshield-recovery-lab\"},\"spec\":{\"replicas\":4,\"revisionHistoryLimit\":3,\"selector\":{\"matchLabels\":{\"app\":\"releaseshield-recovery\"}},\"strategy\":{\"canary\":{\"maxSurge\":1,\"maxUnavailable\":0,\"steps\":[{\"setWeight\":25},{\"pause\":{}},{\"setWeight\":50},{\"pause\":{}},{\"setWeight\":100}]}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"releaseshield-recovery\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_ENV\",\"value\":\"test\"},{\"name\":\"APP_RELEASE\",\"value\":\"1.1.1\"}],\"image\":\"releaseshield:correlation-v1\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"api\",\"ports\":[{\"containerPort\":8000,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/health/ready\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"96Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}}}]}}}}\n",
+            "rollout.argoproj.io/revision": "3"
+        },
+        "creationTimestamp": "2026-12-07T02:04:33Z",
+        "generation": 3,
+        "name": "releaseshield-recovery",
+        "namespace": "releaseshield-recovery-lab",
+        "resourceVersion": "16702",
+        "uid": "dff8e224-1eb4-4e7a-8438-9795efffca1a"
+    },
+    "spec": {
+        "replicas": 4,
+        "revisionHistoryLimit": 3,
+        "selector": {
+            "matchLabels": {
+                "app": "releaseshield-recovery"
+            }
+        },
+        "strategy": {
+            "canary": {
+                "maxSurge": 1,
+                "maxUnavailable": 0,
+                "steps": [
+                    {
+                        "setWeight": 25
+                    },
+                    {
+                        "pause": {}
+                    },
+                    {
+                        "setWeight": 50
+                    },
+                    {
+                        "pause": {}
+                    },
+                    {
+                        "setWeight": 100
+                    }
+                ]
+            }
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "releaseshield-recovery"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_ENV",
+                                "value": "test"
+                            },
+                            {
+                                "name": "APP_RELEASE",
+                                "value": "1.1.1"
+                            }
+                        ],
+                        "image": "releaseshield:correlation-v1",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "httpGet": {
+                                "path": "/health/live",
+                                "port": "http"
+                            },
+                            "periodSeconds": 10
+                        },
+                        "name": "api",
+                        "ports": [
+                            {
+                                "containerPort": 8000,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "httpGet": {
+                                "path": "/health/ready",
+                                "port": "http"
+                            },
+                            "periodSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "256Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "96Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "HPAReplicas": 4,
+        "availableReplicas": 4,
+        "blueGreen": {},
+        "canary": {},
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-07T02:04:39Z",
+                "lastUpdateTime": "2026-12-07T02:04:39Z",
+                "message": "Rollout has minimum availability",
+                "reason": "AvailableReason",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-07T02:08:13Z",
+                "lastUpdateTime": "2026-12-07T02:08:13Z",
+                "message": "Rollout is paused",
+                "reason": "RolloutPaused",
+                "status": "False",
+                "type": "Paused"
+            },
+            {
+                "lastTransitionTime": "2026-12-07T02:09:58Z",
+                "lastUpdateTime": "2026-12-07T02:09:58Z",
+                "message": "RolloutCompleted",
+                "reason": "RolloutCompleted",
+                "status": "True",
+                "type": "Completed"
+            },
+            {
+                "lastTransitionTime": "2026-12-07T02:09:58Z",
+                "lastUpdateTime": "2026-12-07T02:09:58Z",
+                "message": "Rollout is healthy",
+                "reason": "RolloutHealthy",
+                "status": "True",
+                "type": "Healthy"
+            },
+            {
+                "lastTransitionTime": "2026-12-07T02:09:58Z",
+                "lastUpdateTime": "2026-12-07T02:09:58Z",
+                "message": "ReplicaSet \"releaseshield-recovery-7f7cc4f574\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "currentPodHash": "7f7cc4f574",
+        "currentStepHash": "56d7c4cf4b",
+        "currentStepIndex": 5,
+        "observedGeneration": "3",
+        "phase": "Healthy",
+        "readyReplicas": 4,
+        "replicas": 4,
+        "selector": "app=releaseshield-recovery",
+        "stableRS": "7f7cc4f574",
+        "updatedReplicas": 4
+    }
+}

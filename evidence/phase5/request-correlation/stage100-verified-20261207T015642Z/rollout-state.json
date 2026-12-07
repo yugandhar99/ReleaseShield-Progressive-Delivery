@@ -1,0 +1,177 @@
+{
+  "apiVersion": "argoproj.io/v1alpha1",
+  "kind": "Rollout",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Rollout\",\"metadata\":{\"annotations\":{},\"name\":\"releaseshield-canary\",\"namespace\":\"releaseshield\"},\"spec\":{\"replicas\":4,\"revisionHistoryLimit\":3,\"selector\":{\"matchLabels\":{\"app\":\"releaseshield-canary\"}},\"strategy\":{\"canary\":{\"maxSurge\":1,\"maxUnavailable\":0,\"steps\":[{\"setWeight\":25},{\"pause\":{}},{\"setWeight\":50},{\"pause\":{}},{\"setWeight\":100}]}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"releaseshield-canary\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_ENV\",\"value\":\"production\"},{\"name\":\"APP_RELEASE\",\"value\":\"1.1.1\"}],\"image\":\"releaseshield:correlation-v1\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"api\",\"ports\":[{\"containerPort\":8000,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/health/ready\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"96Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}}}]}}}}\n",
+      "rollout.argoproj.io/revision": "3"
+    },
+    "creationTimestamp": "2026-12-07T00:13:56Z",
+    "generation": 3,
+    "name": "releaseshield-canary",
+    "namespace": "releaseshield",
+    "resourceVersion": "14861",
+    "uid": "e8f82917-d5a1-480a-aee0-5583097b93d7"
+  },
+  "spec": {
+    "replicas": 4,
+    "revisionHistoryLimit": 3,
+    "selector": {
+      "matchLabels": {
+        "app": "releaseshield-canary"
+      }
+    },
+    "strategy": {
+      "canary": {
+        "maxSurge": 1,
+        "maxUnavailable": 0,
+        "steps": [
+          {
+            "setWeight": 25
+          },
+          {
+            "pause": {}
+          },
+          {
+            "setWeight": 50
+          },
+          {
+            "pause": {}
+          },
+          {
+            "setWeight": 100
+          }
+        ]
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "releaseshield-canary"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "APP_ENV",
+                "value": "production"
+              },
+              {
+                "name": "APP_RELEASE",
+                "value": "1.1.1"
+              }
+            ],
+            "image": "releaseshield:correlation-v1",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/live",
+                "port": "http"
+              },
+              "periodSeconds": 10
+            },
+            "name": "api",
+            "ports": [
+              {
+                "containerPort": 8000,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/ready",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "96Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsGroup": 10001,
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "HPAReplicas": 4,
+    "availableReplicas": 4,
+    "blueGreen": {},
+    "canary": {},
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-07T00:14:04Z",
+        "lastUpdateTime": "2026-12-07T00:14:04Z",
+        "message": "Rollout has minimum availability",
+        "reason": "AvailableReason",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-07T01:54:27Z",
+        "lastUpdateTime": "2026-12-07T01:54:27Z",
+        "message": "Rollout is paused",
+        "reason": "RolloutPaused",
+        "status": "False",
+        "type": "Paused"
+      },
+      {
+        "lastTransitionTime": "2026-12-07T01:54:39Z",
+        "lastUpdateTime": "2026-12-07T01:54:39Z",
+        "message": "Rollout is healthy",
+        "reason": "RolloutHealthy",
+        "status": "True",
+        "type": "Healthy"
+      },
+      {
+        "lastTransitionTime": "2026-12-07T01:54:27Z",
+        "lastUpdateTime": "2026-12-07T01:54:39Z",
+        "message": "ReplicaSet \"releaseshield-canary-58d78b6948\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-07T01:54:39Z",
+        "lastUpdateTime": "2026-12-07T01:54:39Z",
+        "message": "RolloutCompleted",
+        "reason": "RolloutCompleted",
+        "status": "True",
+        "type": "Completed"
+      }
+    ],
+    "currentPodHash": "58d78b6948",
+    "currentStepHash": "56d7c4cf4b",
+    "currentStepIndex": 5,
+    "observedGeneration": "3",
+    "phase": "Healthy",
+    "readyReplicas": 4,
+    "replicas": 4,
+    "selector": "app=releaseshield-canary",
+    "stableRS": "58d78b6948",
+    "updatedReplicas": 4
+  }
+}

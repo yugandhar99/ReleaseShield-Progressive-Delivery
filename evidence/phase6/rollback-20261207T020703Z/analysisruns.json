@@ -1,0 +1,100 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "argoproj.io/v1alpha1",
+            "kind": "AnalysisRun",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/revision": "2"
+                },
+                "creationTimestamp": "2026-12-07T02:08:13Z",
+                "generation": 2,
+                "labels": {
+                    "app": "releaseshield-recovery",
+                    "rollout-type": "Step",
+                    "rollouts-pod-template-hash": "6cfbd944c",
+                    "step-index": "2"
+                },
+                "name": "releaseshield-recovery-6cfbd944c-2-2",
+                "namespace": "releaseshield-recovery-lab",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "releaseshield-recovery",
+                        "uid": "dff8e224-1eb4-4e7a-8438-9795efffca1a"
+                    }
+                ],
+                "resourceVersion": "16448",
+                "uid": "6fbd605c-44aa-4408-886e-e0493624ec1c"
+            },
+            "spec": {
+                "args": [
+                    {
+                        "name": "latest-hash",
+                        "value": "6cfbd944c"
+                    }
+                ],
+                "metrics": [
+                    {
+                        "consecutiveErrorLimit": 2,
+                        "count": 3,
+                        "failureCondition": "len(result) == 1 \u0026\u0026 result[0] \u003c 0.99",
+                        "failureLimit": 0,
+                        "inconclusiveLimit": 3,
+                        "interval": "15s",
+                        "name": "checkout-success-rate",
+                        "provider": {
+                            "prometheus": {
+                                "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                                "authentication": {
+                                    "oauth2": {},
+                                    "sigv4": {}
+                                },
+                                "query": "(\n  (\n    sum(rate(releaseshield_http_requests_total{namespace=\"releaseshield-recovery-lab\",pod=~\"releaseshield-recovery-{{args.latest-hash}}-.*\",method=\"POST\",route=\"/api/v1/checkout\",status=~\"2..\"}[1m]))\n    or vector(0)\n  )\n  /\n  sum(rate(releaseshield_http_requests_total{namespace=\"releaseshield-recovery-lab\",pod=~\"releaseshield-recovery-{{args.latest-hash}}-.*\",method=\"POST\",route=\"/api/v1/checkout\"}[1m]))\n)\nand on()\n(\n  sum(increase(releaseshield_http_requests_total{namespace=\"releaseshield-recovery-lab\",pod=~\"releaseshield-recovery-{{args.latest-hash}}-.*\",method=\"POST\",route=\"/api/v1/checkout\"}[1m])) \u003e= 10\n)\n"
+                            }
+                        },
+                        "successCondition": "len(result) == 1 \u0026\u0026 result[0] \u003e= 0.99"
+                    }
+                ]
+            },
+            "status": {
+                "completedAt": "2026-12-07T02:08:13Z",
+                "dryRunSummary": {},
+                "message": "Metric \"checkout-success-rate\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+                "metricResults": [
+                    {
+                        "count": 1,
+                        "failed": 1,
+                        "measurements": [
+                            {
+                                "finishedAt": "2026-12-07T02:08:13Z",
+                                "phase": "Failed",
+                                "startedAt": "2026-12-07T02:08:13Z",
+                                "value": "[0]"
+                            }
+                        ],
+                        "metadata": {
+                            "ResolvedPrometheusQuery": "(\n  (\n    sum(rate(releaseshield_http_requests_total{namespace=\"releaseshield-recovery-lab\",pod=~\"releaseshield-recovery-6cfbd944c-.*\",method=\"POST\",route=\"/api/v1/checkout\",status=~\"2..\"}[1m]))\n    or vector(0)\n  )\n  /\n  sum(rate(releaseshield_http_requests_total{namespace=\"releaseshield-recovery-lab\",pod=~\"releaseshield-recovery-6cfbd944c-.*\",method=\"POST\",route=\"/api/v1/checkout\"}[1m]))\n)\nand on()\n(\n  sum(increase(releaseshield_http_requests_total{namespace=\"releaseshield-recovery-lab\",pod=~\"releaseshield-recovery-6cfbd944c-.*\",method=\"POST\",route=\"/api/v1/checkout\"}[1m])) \u003e= 10\n)\n"
+                        },
+                        "name": "checkout-success-rate",
+                        "phase": "Failed"
+                    }
+                ],
+                "phase": "Failed",
+                "runSummary": {
+                    "count": 1,
+                    "failed": 1
+                },
+                "startedAt": "2026-12-07T02:08:13Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

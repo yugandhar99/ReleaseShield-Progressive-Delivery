@@ -1,0 +1,27 @@
+Captured UTC: Mon Dec  7 00:43:58 UTC 2026
+Git commit: 87191cfa4489df6199d137d631fa2b5466343f56
+=== HELM RELEASE ===
+NAME      	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+monitoring	monitoring	1       	2026-12-06 18:32:32.403962019 -0600 CST	deployed	kube-prometheus-stack-94.5.0	v0.95.2
+=== MONITORING PODS ===
+NAME                                                   READY   STATUS    RESTARTS   AGE
+monitoring-grafana-5d86f4d7cf-8spsp                    3/3     Running   0          11m
+monitoring-kube-prometheus-operator-5bf78c67fc-2zgs2   1/1     Running   0          11m
+monitoring-kube-state-metrics-7d94c4cbd8-rtl2v         1/1     Running   0          11m
+monitoring-prometheus-node-exporter-qjwn5              1/1     Running   0          11m
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          11m
+=== PROMETHEUS STATUS ===
+NAME                                    VERSION              DESIRED   READY   RECONCILED   AVAILABLE   AGE
+monitoring-kube-prometheus-prometheus   v3.16.0-distroless   1         1       True         True        11m
+=== SERVICEMONITOR ===
+NAME                   AGE
+releaseshield-canary   97s
+=== METRICS SERVICE ===
+NAME                           TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+releaseshield-canary-metrics   ClusterIP   10.96.205.7   <none>        8000/TCP   97s
+=== METRICS ENDPOINTS ===
+NAME                                 ADDRESSTYPE   PORTS   ENDPOINTS                                         AGE
+releaseshield-canary-metrics-l8ljw   IPv4          8000    10.244.0.13,10.244.0.14,10.244.0.16 + 1 more...   98s
+=== CANARY HEALTH ===
+NAME                   DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+releaseshield-canary   4         4         4            4           30m

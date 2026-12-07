@@ -1,0 +1,9 @@
+{
+  "name": "releaseshield-grafana-evidence",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

@@ -8,6 +8,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import sys
 import time
 import uuid
 
@@ -18,6 +19,15 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 from app.config import Settings
 
 LOGGER = logging.getLogger("releaseshield")
+LOGGER.setLevel(logging.INFO)
+LOGGER.propagate = False
+
+if not LOGGER.handlers:
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setLevel(logging.INFO)
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    LOGGER.addHandler(handler)
+
 REQUEST_COUNT = Counter(
     "releaseshield_http_requests_total",
     "HTTP requests made to ReleaseShield, excluding Prometheus scrapes",

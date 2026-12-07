@@ -1,0 +1,5 @@
+NAME                                    READY   STATUS    RESTARTS   AGE   IP            NODE                              NOMINATED NODE   READINESS GATES
+releaseshield-canary-58d78b6948-rjn57   1/1     Running   0          98s   10.244.0.23   releaseshield-lab-control-plane   <none>           <none>
+releaseshield-canary-75567b9bc5-dc9mz   1/1     Running   0          92m   10.244.0.15   releaseshield-lab-control-plane   <none>           <none>
+releaseshield-canary-75567b9bc5-gbgvk   1/1     Running   0          92m   10.244.0.16   releaseshield-lab-control-plane   <none>           <none>
+releaseshield-canary-75567b9bc5-nmxjw   1/1     Running   0          94m   10.244.0.14   releaseshield-lab-control-plane   <none>           <none>

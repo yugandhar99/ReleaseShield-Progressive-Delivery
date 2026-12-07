@@ -1,0 +1,5 @@
+NAME                                      READY   STATUS    RESTARTS   AGE   IP            NODE                              NOMINATED NODE   READINESS GATES
+releaseshield-recovery-7f7cc4f574-9gj4v   1/1     Running   0          8s    10.244.0.29   releaseshield-lab-control-plane   <none>           <none>
+releaseshield-recovery-7f7cc4f574-fcrhb   1/1     Running   0          8s    10.244.0.28   releaseshield-lab-control-plane   <none>           <none>
+releaseshield-recovery-7f7cc4f574-pjsc8   1/1     Running   0          8s    10.244.0.27   releaseshield-lab-control-plane   <none>           <none>
+releaseshield-recovery-7f7cc4f574-tzxx4   1/1     Running   0          8s    10.244.0.30   releaseshield-lab-control-plane   <none>           <none>

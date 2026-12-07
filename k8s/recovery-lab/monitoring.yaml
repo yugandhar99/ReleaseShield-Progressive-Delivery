@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: releaseshield-recovery-metrics
+  namespace: releaseshield-recovery-lab
+  labels:
+    monitoring: releaseshield-recovery
+spec:
+  selector:
+    app: releaseshield-recovery
+  ports:
+    - name: metrics
+      port: 8000
+      targetPort: http
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: releaseshield-recovery
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - releaseshield-recovery-lab
+  selector:
+    matchLabels:
+      monitoring: releaseshield-recovery
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 5s

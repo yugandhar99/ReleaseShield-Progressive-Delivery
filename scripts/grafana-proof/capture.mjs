@@ -6,18 +6,12 @@ import crypto from "node:crypto";
 
 const contextName = "kind-releaseshield-lab";
 const evidenceRoot = path.resolve("evidence/phase5");
-const folders = fs.readdirSync(evidenceRoot)
-  .filter(name => /^\d{8}T\d{6}Z$/.test(name))
-  .sort();
-
-if (!folders.length) {
-  throw new Error("No Phase 5 evidence folder found");
-}
+const stamp = new Date().toISOString()
+  .replace(/[-:]/g, "")
+  .replace(/\.\d+Z$/, "Z");
 
 const output = path.join(
-  evidenceRoot,
-  folders.at(-1),
-  "screenshots"
+  evidenceRoot, "slo", stamp, "screenshots"
 );
 fs.mkdirSync(output, { recursive: true });
 
@@ -100,7 +94,7 @@ try {
   browser = await chromium.launch({ headless: true });
 
   const ctx = await browser.newContext({
-    viewport: { width: 1600, height: 1000 },
+    viewport: { width: 1600, height: 1600 },
     deviceScaleFactor: 1,
     colorScheme: "light"
   });
@@ -132,9 +126,9 @@ try {
 
   const panels = dashboard.panels.map(p => p.title);
 
-  if (panels.length !== 4) {
+  if (panels.length !== 6) {
     throw new Error(
-      `Expected four dashboard panels; found ${panels.length}`
+      `Expected six dashboard panels; found ${panels.length}`
     );
   }
 
@@ -144,7 +138,7 @@ try {
   console.log("=== CAPTURE GRAFANA SCREENSHOT ===");
 
   await page.goto(
-    `${grafana}/d/releaseshield-phase5/releasshield` +
+    `${grafana}/d/releaseshield-phase5/releaseshield` +
     `?orgId=1&from=now-30m&to=now`
   );
 

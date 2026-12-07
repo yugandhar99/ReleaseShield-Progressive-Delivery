@@ -139,14 +139,39 @@ try {
 
   await page.goto(
     `${grafana}/d/releaseshield-phase5/releaseshield` +
-    `?orgId=1&from=now-30m&to=now`
+    `?orgId=1&from=now-30m&to=now&refresh=off`
   );
 
   await page.getByText(
     "Checkout requests / second", { exact: true }
   ).first().waitFor({ timeout: 30000 });
 
-  await page.waitForTimeout(10000);
+  
+  console.log("=== WAIT FOR REAL PANEL VALUES ===");
+
+  await page.waitForFunction(() => {
+    const panels = [
+      ...document.querySelectorAll(
+        '[data-testid="data-testid panel content"]'
+      )
+    ];
+
+    if (panels.length < 6) return false;
+
+    const stats = panels.slice(3, 6).map(
+      panel => panel.textContent.trim()
+    );
+
+    return stats.every(value =>
+      /[0-9]/.test(value) &&
+      !/No data|Loading|Query error/i.test(value)
+    );
+  }, null, { timeout: 90000 });
+
+  console.log("PASS: Stat panels contain values");
+
+  await page.waitForTimeout(1500);
+
 
   const grafanaFile = path.join(
     output, "grafana-dashboard.png"

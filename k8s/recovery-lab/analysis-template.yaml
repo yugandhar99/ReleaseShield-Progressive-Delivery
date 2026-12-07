@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: recovery-checkout-success
+  namespace: releaseshield-recovery-lab
+spec:
+  args:
+    - name: latest-hash
+  metrics:
+    - name: checkout-success-rate
+      interval: 15s
+      count: 3
+      failureLimit: 0
+      inconclusiveLimit: 3
+      consecutiveErrorLimit: 2
+      successCondition: "len(result) == 1 && result[0] >= 0.99"
+      failureCondition: "len(result) == 1 && result[0] < 0.99"
+      provider:
+        prometheus:
+          address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            (
+              (
+                sum(rate(releaseshield_http_requests_total{namespace="releaseshield-recovery-lab",pod=~"releaseshield-recovery-{{args.latest-hash}}-.*",method="POST",route="/api/v1/checkout",status=~"2.."}[1m]))
+                or vector(0)
+              )
+              /
+              sum(rate(releaseshield_http_requests_total{namespace="releaseshield-recovery-lab",pod=~"releaseshield-recovery-{{args.latest-hash}}-.*",method="POST",route="/api/v1/checkout"}[1m]))
+            )
+            and on()
+            (
+              sum(increase(releaseshield_http_requests_total{namespace="releaseshield-recovery-lab",pod=~"releaseshield-recovery-{{args.latest-hash}}-.*",method="POST",route="/api/v1/checkout"}[1m])) >= 10
+            )

@@ -11,7 +11,7 @@ WORKDIR /srv/release-shield
 # Apply available Debian security updates to affected packages.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends --only-upgrade \
-       libssl3t64 openssl openssl-provider-legacy libzstd1 \
+       libssl3t64 openssl openssl-provider-legacy libzstd1 libc6 libc-bin \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./

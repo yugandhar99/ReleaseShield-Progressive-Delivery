@@ -1,6 +1,6 @@
 """Verify request IDs in actual application stdout."""
 
-import json 
+import json
 import re
 import subprocess
 import sys

@@ -1,5 +1,5 @@
 """Fault injection is opt-in, non-production and testable."""
-import time 
+import time
 
 import pytest
 from fastapi.testclient import TestClient

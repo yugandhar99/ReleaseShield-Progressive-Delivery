@@ -1,5 +1,5 @@
 """Regression tests for the port-collision problem seen in WSL Ubuntu."""
-import socket
+import socket 
 
 from scripts.http_smoke import choose_free_port
 

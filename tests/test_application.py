@@ -1,5 +1,5 @@
 """HTTP contracts and metric verification: actual ASGI calls with TestClient."""
-from __future__ import annotations
+from __future__ import annotations 
 
 import re
 
